@@ -11,14 +11,14 @@ export default function TrainersPage() {
   const [active, setActive] = useState<Trainer | null>(null)
   return (
     <>
-      <PageHero crumb="Trainers" eyebrow="Our trainers" lines={['Learn from', 'the best']} image={images.trainerAli}
-        text="Our certified trainers guide you with personalized workout plans, proper technique, and continuous support." />
+      <PageHero crumb="Trainers" eyebrow="Our trainers" lines={['Meet', 'the team']} image={images.realFloor}
+        text="The people behind Karachi Club, here to help you train properly and stay consistent." />
       <section className="bg-mist py-20 text-ink lg:py-28">
         <div className="container-site">
           <SectionHeading tone="light" eyebrow="Meet the team" lines={['Your', 'coaches']} inline>
-            Tap a coach to see their specialties and experience.
+            Tap a card to read more.
           </SectionHeading>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid max-w-3xl gap-6 sm:grid-cols-2">
             {trainers.map((t, i) => <TrainerCard key={t.name} t={t} i={i} onOpen={() => setActive(t)} />)}
           </div>
         </div>

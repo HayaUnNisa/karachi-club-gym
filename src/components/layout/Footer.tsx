@@ -8,7 +8,7 @@ import { contact, nav } from '../../data/site'
 import { fadeUp } from '../../lib/motion'
 import Logo from '../ui/Logo'
 import SectionHeading from '../ui/SectionHeading'
-import SocialIcons from '../ui/SocialIcons'
+import SocialIcons, { hasSocials } from '../ui/SocialIcons'
 
 export default function Footer() {
   const { openJoin } = useUI()
@@ -85,7 +85,7 @@ export default function Footer() {
               <h3 className="text-sm font-bold text-brand/80">Contact</h3>
               <ul className="mt-4 space-y-3.5 text-sm text-white/65">
                 <li className="flex gap-3"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand" />{contact.city}</li>
-                <li className="flex gap-3"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand" /><a className="hover:text-white" href={`mailto:${contact.email}`}>{contact.email}</a></li>
+                {contact.email && <li className="flex gap-3"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand" /><a className="hover:text-white" href={`mailto:${contact.email}`}>{contact.email}</a></li>}
                 <li className="flex gap-3"><Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand" /><a className="hover:text-white" href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a></li>
                 <li className="flex gap-3">
                   <Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
@@ -93,17 +93,32 @@ export default function Footer() {
                 </li>
               </ul>
             </div>
-            <div>
-              <h3 className="text-sm font-bold text-brand/80">Follow us</h3>
-              <SocialIcons className="mt-3 -ml-2" />
-            </div>
+            {hasSocials ? (
+              <div>
+                <h3 className="text-sm font-bold text-brand/80">Follow us</h3>
+                <SocialIcons className="mt-3 -ml-2" />
+              </div>
+            ) : (
+              <div>
+                <h3 className="text-sm font-bold text-brand/80">Find us</h3>
+                <a href={contact.mapsUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm text-white/65 hover:text-white">
+                  <MapPin className="h-4 w-4 text-brand" /> Open in Google Maps
+                </a>
+              </div>
+            )}
           </div>
         </div>
 
         {/* Bottom bar: line spans the full screen, text stays in the container */}
         <div className="border-t border-brand/50">
           <div className="container-site flex flex-col gap-3 py-6 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between">
-            <p>© {new Date().getFullYear()} Karachi Club GYM. All rights reserved.</p>
+            <p>
+              © {new Date().getFullYear()} Karachi Club GYM. All rights reserved.
+              <span className="mt-1 block text-white/35 sm:ml-2 sm:mt-0 sm:inline">
+                Sample website designed by{' '}
+                <a href="https://desiglo.com" target="_blank" rel="noopener noreferrer" className="text-white/55 underline-offset-2 hover:text-white hover:underline">Desiglo</a>
+              </span>
+            </p>
             <div className="flex gap-6">
               <Link to="/contact" className="hover:text-white">Privacy Policy</Link>
               <Link to="/contact" className="hover:text-white">Terms of Service</Link>

@@ -24,7 +24,7 @@ export default function TrainerCard({ t, i, onOpen, className = '' }: { t: Train
         <p className="text-xs font-medium text-white/75">{t.role}</p>
         <div className="grid grid-rows-[0fr] transition-all duration-500 group-hover:grid-rows-[1fr]">
           <ul className="flex flex-wrap gap-1.5 overflow-hidden pt-0 group-hover:pt-3">
-            {t.specialties.map((s) => (
+            {(t.specialties ?? []).map((s) => (
               <li key={s} className="rounded-full border border-white/20 bg-black/30 px-2.5 py-1 text-[10px] font-semibold text-white/85 backdrop-blur">{s}</li>
             ))}
           </ul>

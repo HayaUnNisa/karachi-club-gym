@@ -8,6 +8,7 @@ import SectionHeading from '../components/ui/SectionHeading'
 import { useUI } from '../context/UIContext'
 import { images } from '../data/images'
 import { faqs, planComparison, plans } from '../data/site'
+import { samplePlansNote, showPrices } from '../lib/price'
 import { ease } from '../lib/motion'
 
 function Cell({ v }: { v: string | boolean }) {
@@ -27,6 +28,7 @@ export default function Membership() {
         <div className="container-site grid gap-5 md:grid-cols-3 lg:gap-7">
           {plans.map((p, i) => <PlanCard key={p.id} plan={p} i={i} />)}
         </div>
+        <p className="container-site mt-8 text-center text-xs text-white/50">{samplePlansNote}</p>
       </section>
 
       <section className="bg-ink pb-20 lg:pb-28">
@@ -40,7 +42,7 @@ export default function Membership() {
                   {plans.map((p) => (
                     <th key={p.id} className={`p-5 text-center ${p.popular ? 'bg-brand/10' : ''}`}>
                       <span className={`block text-sm font-extrabold ${p.popular ? 'text-brand' : ''}`}>{p.name}</span>
-                      <span className="text-xs font-medium text-white/50">PKR {p.price.toLocaleString('en-US')}/mo</span>
+                      <span className="text-xs font-medium text-white/50">{showPrices ? `PKR ${p.price.toLocaleString('en-US')}/mo` : 'Ask on WhatsApp'}</span>
                     </th>
                   ))}
                 </tr>

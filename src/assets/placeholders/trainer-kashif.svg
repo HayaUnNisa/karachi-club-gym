@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 850">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F1522"/><stop offset="1" stop-color="#05070D"/></linearGradient>
+    <filter id="g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="600" height="850" fill="url(#bg)"/>
+  <rect x="40" y="0" width="4" height="850" fill="#FFC94A" opacity=".55" filter="url(#g)"/>
+  <rect x="556" y="0" width="4" height="850" fill="#FFC94A" opacity=".55" filter="url(#g)"/>
+  <g fill="none" stroke="#2F6BFF" stroke-width="6" filter="url(#g)" opacity=".9">
+    <circle cx="300" cy="330" r="95"/>
+    <path d="M120 760 C 130 560, 210 480, 300 480 C 390 480, 470 560, 480 760"/>
+  </g>
+  <text x="300" y="150" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="6" fill="#8FB2FF" opacity=".8">PHOTO COMING SOON</text>
+</svg>

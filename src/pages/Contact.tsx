@@ -3,7 +3,7 @@ import { CheckCircle2, Clock, Mail, MapPin, MessageCircle, Phone, Send } from 'l
 import { useState } from 'react'
 import PageHero from '../components/layout/PageHero'
 import SectionHeading from '../components/ui/SectionHeading'
-import SocialIcons from '../components/ui/SocialIcons'
+import SocialIcons, { hasSocials } from '../components/ui/SocialIcons'
 import { images } from '../data/images'
 import { contact } from '../data/site'
 import { ease } from '../lib/motion'
@@ -19,7 +19,7 @@ export default function Contact() {
   const cards = [
     { icon: MapPin, title: 'Visit us', lines: [contact.city] },
     { icon: Phone, title: 'Call us', lines: [contact.phone], href: `tel:${contact.phone.replace(/\s/g, '')}` },
-    { icon: Mail, title: 'Email', lines: [contact.email], href: `mailto:${contact.email}` },
+    ...(contact.email ? [{ icon: Mail, title: 'Email', lines: [contact.email], href: `mailto:${contact.email}` }] : [{ icon: MessageCircle, title: 'WhatsApp', lines: [contact.phone], href: `https://wa.me/${contact.whatsapp}` }]),
     { icon: Clock, title: 'Opening hours', lines: contact.hours.map((h) => `${h.days}: ${h.time}`) },
   ]
 
@@ -71,7 +71,7 @@ export default function Contact() {
               <SectionHeading eyebrow="Send a message" lines={['We reply', 'fast']}>
                 Your message opens in WhatsApp, ready to send to our front desk.
               </SectionHeading>
-              <div className="mt-8 flex items-center gap-3 text-sm text-white/60">Follow us <SocialIcons /></div>
+              {hasSocials && <div className="mt-8 flex items-center gap-3 text-sm text-white/60">Follow us <SocialIcons /></div>}
               <div className="mt-10 overflow-hidden rounded-xl border border-white/10 shadow-[0_0_40px_-10px_rgba(255,62,200,.45)]">
                 {contact.mapEmbedUrl ? (
                   <iframe src={contact.mapEmbedUrl} title="Karachi Club GYM location" loading="lazy" className="h-72 w-full grayscale invert-[0.9] hue-rotate-180" />
@@ -104,7 +104,7 @@ export default function Contact() {
                     <Fld label="Message" error={err.message} className="sm:col-span-2"><textarea rows={6} className="field resize-none" value={f.message} onChange={set('message')} /></Fld>
                     <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row">
                       <button type="submit" className="btn btn-primary flex-1"><MessageCircle className="h-4 w-4" /> Send on WhatsApp</button>
-                      <a href={`mailto:${contact.email}?subject=${encodeURIComponent(`${f.topic} enquiry`)}&body=${encodeURIComponent(f.message)}`} className="btn btn-ghost"><Send className="h-4 w-4" /> Email instead</a>
+                      {contact.email && <a href={`mailto:${contact.email}?subject=${encodeURIComponent(`${f.topic} enquiry`)}&body=${encodeURIComponent(f.message)}`} className="btn btn-ghost"><Send className="h-4 w-4" /> Email instead</a>}
                     </div>
                   </motion.form>
                 )}

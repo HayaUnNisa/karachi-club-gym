@@ -1,4 +1,5 @@
 import { plans } from '../../data/site'
+import { samplePlansNote } from '../../lib/price'
 import SectionHeading from '../ui/SectionHeading'
 import PlanCard from './PlanCard'
 
@@ -11,6 +12,7 @@ export default function Pricing() {
           <SectionHeading eyebrow="Membership plans" lines={['Choose', 'your plan']} size="lg">
             Flexible plans for every fitness goal. Join today and start your transformation.
           </SectionHeading>
+          <p className="mt-6 max-w-xs text-xs leading-relaxed text-white/45">{samplePlansNote}</p>
         </div>
         <div className="grid gap-5 md:grid-cols-3">
           {plans.map((p, i) => <PlanCard key={p.id} plan={p} i={i} />)}

@@ -24,8 +24,8 @@ export default function Trainers() {
       </motion.p>
       <div className="container-site relative grid items-center gap-12 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
         <div>
-          <SectionHeading tone="light" eyebrow="Our trainers" lines={['Learn from', 'the best']}>
-            Our certified trainers are here to guide you with personalized workout plans, proper technique, and continuous support.
+          <SectionHeading tone="light" eyebrow="Our trainers" lines={['Meet', 'the team']}>
+            Meet the people who run the floor at Karachi Club. They’re here to help with your technique and your plan.
           </SectionHeading>
           <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} custom={4} className="mt-8 flex flex-col items-start gap-6">
             <Link to="/trainers" className="btn btn-outline-dark group !py-3">
@@ -36,7 +36,7 @@ export default function Trainers() {
             </div>
           </motion.div>
         </div>
-        <div ref={c.ref} className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0">
+        <div ref={c.ref} className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:w-full lg:max-w-[560px] lg:grid-cols-2 lg:justify-self-end lg:overflow-visible lg:px-0">
           {trainers.map((t, i) => (
             <div key={t.name} className="w-[72%] shrink-0 snap-start sm:w-[44%] lg:w-auto">
               <TrainerCard t={t} i={i} onOpen={() => setActive(t)} />

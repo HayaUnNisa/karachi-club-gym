@@ -16,16 +16,20 @@ export default function TrainerModal({ trainer, onClose }: { trainer: Trainer | 
           <div className="p-7 sm:p-10">
             <p className="eyebrow text-white/60">{trainer.role}</p>
             <h2 className="display mt-3 text-4xl">{trainer.name}</h2>
-            <p className="mt-2 inline-flex items-center gap-2 text-sm text-white/70"><Award className="h-4 w-4 text-brand" /> {trainer.experience} coaching experience</p>
+            {trainer.experience && <p className="mt-2 inline-flex items-center gap-2 text-sm text-white/70"><Award className="h-4 w-4 text-brand" /> {trainer.experience} coaching experience</p>}
             <p className="mt-6 text-[15px] leading-relaxed text-white/75">{trainer.bio}</p>
-            <h3 className="mt-7 text-sm font-bold">Specialties</h3>
-            <ul className="mt-3 space-y-2.5">
-              {trainer.specialties.map((s) => (
-                <li key={s} className="flex items-center gap-3 text-sm text-white/80"><Check className="h-4 w-4 text-brand" />{s}</li>
-              ))}
-            </ul>
+            {!!trainer.specialties?.length && (
+              <>
+                <h3 className="mt-7 text-sm font-bold">Specialties</h3>
+                <ul className="mt-3 space-y-2.5">
+                  {trainer.specialties.map((s) => (
+                    <li key={s} className="flex items-center gap-3 text-sm text-white/80"><Check className="h-4 w-4 text-brand" />{s}</li>
+                  ))}
+                </ul>
+              </>
+            )}
             <button onClick={() => { onClose(); openJoin('pro') }} className="btn btn-primary group mt-9">
-              Train with {trainer.name.split(' ')[0]} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              Join Karachi Club <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </button>
           </div>
         </div>

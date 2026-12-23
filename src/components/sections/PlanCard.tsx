@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion'
-import { Check } from 'lucide-react'
+import { MessageCircle, Check } from 'lucide-react'
 import { useRef } from 'react'
 import { useUI } from '../../context/UIContext'
+import { showPrices } from '../../lib/price'
 import type { Plan } from '../../data/site'
 import { ease } from '../../lib/motion'
 
@@ -33,11 +34,18 @@ export default function PlanCard({ plan, i }: { plan: Plan; i: number }) {
         <span className="absolute right-0 top-0 rounded-bl-lg bg-brand px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider">Most popular</span>
       )}
       <h3 className={`text-sm font-bold ${pop ? 'text-brand-soft' : 'text-white'}`}>{plan.name}</h3>
-      <p className="mt-2 flex items-baseline gap-1.5">
-        <span className="text-[13px] font-bold">PKR</span>
-        <span className="text-4xl font-extrabold tracking-tight">{plan.price.toLocaleString('en-US')}</span>
-        <span className="whitespace-nowrap text-xs font-medium text-brand">/ month</span>
-      </p>
+      {showPrices ? (
+        <p className="mt-2 flex items-baseline gap-1.5">
+          <span className="text-[13px] font-bold">PKR</span>
+          <span className="text-4xl font-extrabold tracking-tight">{plan.price.toLocaleString('en-US')}</span>
+          <span className="whitespace-nowrap text-xs font-medium text-brand">/ month</span>
+        </p>
+      ) : (
+        <p className="mt-3 flex items-center gap-2">
+          <MessageCircle className="h-5 w-5 text-brand-soft" />
+          <span className="display text-3xl">Ask on WhatsApp</span>
+        </p>
+      )}
       <p className="mt-2 text-xs text-white/50">{plan.blurb}</p>
       <ul className="mt-6 flex-1 space-y-3">
         {plan.features.map((f) => (

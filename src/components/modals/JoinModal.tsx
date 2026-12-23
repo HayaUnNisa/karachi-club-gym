@@ -13,6 +13,8 @@ const steps = ['Plan', 'Your details', 'Confirm']
 type Form = { plan: string; name: string; phone: string; email: string; goal: string; start: string }
 const empty: Form = { plan: 'pro', name: '', phone: '', email: '', goal: goals[0], start: '' }
 
+import { showPrices } from '../../lib/price'
+
 export default function JoinModal() {
   const { joinOpen, joinPlan, closeJoin } = useUI()
   const [step, setStep] = useState(0)
@@ -48,7 +50,7 @@ export default function JoinModal() {
 
   const send = () => {
     openWhatsApp(
-      `Hi ${contact.name}, I'd like to join.\n\nPlan: ${plan.name} (PKR ${plan.price.toLocaleString('en-US')}/month)\nName: ${f.name}\nPhone: ${f.phone}${f.email ? `\nEmail: ${f.email}` : ''}\nGoal: ${f.goal}${f.start ? `\nPreferred start: ${f.start}` : ''}`,
+      `Hi ${contact.name}, I'd like to join.\n\nPlan: ${plan.name} ${showPrices ? `(PKR ${plan.price.toLocaleString('en-US')}/month)` : '(please share the current price)'}\nName: ${f.name}\nPhone: ${f.phone}${f.email ? `\nEmail: ${f.email}` : ''}\nGoal: ${f.goal}${f.start ? `\nPreferred start: ${f.start}` : ''}`,
     )
     setSent(true)
   }
@@ -110,7 +112,7 @@ export default function JoinModal() {
                                 <span className="flex items-center gap-2 text-sm font-bold">{p.name}{p.popular && <span className="rounded bg-brand px-1.5 py-0.5 text-[9px] uppercase tracking-wider">Popular</span>}</span>
                                 <span className="text-xs text-white/55">{p.blurb}</span>
                               </span>
-                              <span className="text-right text-sm font-extrabold">PKR {p.price.toLocaleString('en-US')}<span className="block text-[10px] font-medium text-white/45">/ month</span></span>
+                              {showPrices && <span className="text-right text-sm font-extrabold">PKR {p.price.toLocaleString('en-US')}<span className="block text-[10px] font-medium text-white/45">/ month</span></span>}
                             </label>
                           )
                         })}
@@ -147,7 +149,7 @@ export default function JoinModal() {
                           <span className="block text-xs text-white/50">Plan</span>
                           <span className="font-bold">{plan.name}</span>
                         </span>
-                        <span className="text-xl font-extrabold">PKR {plan.price.toLocaleString('en-US')}<span className="text-xs font-medium text-white/50"> / month</span></span>
+                        <span className="text-right text-sm font-extrabold">{showPrices ? <>PKR {plan.price.toLocaleString('en-US')}<span className="text-xs font-medium text-white/50"> / month</span></> : <span className="text-brand-soft">Price confirmed on WhatsApp</span>}</span>
                       </div>
                       <dl className="mt-4 grid grid-cols-2 gap-y-3 text-sm">
                         <dt className="text-white/50">Name</dt><dd className="text-right font-semibold">{f.name}</dd>

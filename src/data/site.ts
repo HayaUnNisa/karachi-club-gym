@@ -4,7 +4,10 @@ import { images } from './images'
 export const contact = {
   name: 'Karachi Club GYM',
   city: 'Nazimabad, Karachi',
-  email: 'info@karachiclubgym.com',
+  /** Leave empty until the club has a real email address; email links hide automatically. */
+  email: '',
+  /** false = show "Ask on WhatsApp" instead of prices (set true once real prices are confirmed). */
+  showPrices: false,
   phone: '+92 311 2447707',
   /** Google Maps listing, used for the Directions buttons. */
   mapsUrl: 'https://maps.app.goo.gl/km5BsxGyf17VMD8p9',
@@ -18,12 +21,15 @@ export const contact = {
   mapEmbedUrl: '',
   /** Paste a YouTube embed URL (https://www.youtube.com/embed/ID) for the "Watch Video" button. */
   tourVideoUrl: '',
+  /** Paste real profile links here; empty ones are hidden. */
   socials: {
-    instagram: 'https://instagram.com/',
-    facebook: 'https://facebook.com/',
-    youtube: 'https://youtube.com/',
-    tiktok: 'https://tiktok.com/',
+    instagram: '',
+    facebook: '',
+    youtube: '',
+    tiktok: '',
   },
+  /** Google rating shown on the site (check it matches the listing). */
+  googleRating: 4.9,
 }
 
 export const nav = [
@@ -44,18 +50,16 @@ export const stats = [
 export type Facility = { slug: string; title: string; short: string; long: string; image: string; icon: string }
 export const facilities: Facility[] = [
   { slug: 'strength', title: 'Strength Area', short: 'Free weights & modern machines', long: 'Full plate and dumbbell range, Smith machine, plate-loaded and selectorised machines on a polished, well-lit floor.', image: images.facilityStrength, icon: 'dumbbell' },
-  { slug: 'cardio', title: 'Cardio Zone', short: 'Treadmills, bikes, rowers and more', long: 'Rows of treadmills, bikes, rowers and stair climbers, each with its own screen.', image: images.facilityCardio, icon: 'activity' },
+  { slug: 'cardio', title: 'Cardio Zone', short: 'Warm up and build your engine', long: 'Cardio machines for warm-ups, fat loss and conditioning, alongside the main training floor.', image: images.facilityCardio, icon: 'activity' },
   { slug: 'functional', title: 'Functional Area', short: 'HIIT, CrossFit style training', long: 'Turf lane with battle ropes, a heavy bag and open floor for conditioning work, lit up in blue and warm LED.', image: images.facilityFunctional, icon: 'flame' },
-  { slug: 'locker', title: 'Locker & Shower', short: 'Clean, secure facilities', long: 'Digital-lock lockers, private showers and a grooming area, cleaned throughout the day.', image: images.facilityLocker, icon: 'shower' },
-  { slug: 'combat', title: 'Combat Zone', short: 'Bags, pads and conditioning', long: 'Heavy bags and open floor space for boxing and kickboxing sessions.', image: images.facilityBoxing, icon: 'swords' },
-  { slug: 'recovery', title: 'Recovery Room', short: 'Stretch, roll and reset', long: 'Mats, foam rollers and mobility tools to recover between sessions.', image: images.facilityRecovery, icon: 'waves' },
+  { slug: 'locker', title: 'Locker & Shower', short: 'Clean, secure facilities', long: 'Lockers to keep your things safe while you train, in a clean and well-kept space.', image: images.facilityLocker, icon: 'shower' },
 ]
 
-export type Trainer = { name: string; role: string; image: string; bio: string; specialties: string[]; experience: string }
+export type Trainer = { name: string; role: string; image: string; bio: string; specialties?: string[]; experience?: string }
+/** Names from the club's Google reviews. Add specialties/experience once the club confirms them. */
 export const trainers: Trainer[] = [
-  { name: 'Omar Khalid', role: 'Strength & Conditioning', image: images.trainerOmar, experience: '9 years', bio: 'Builds strength programmes around compound lifts, sound technique and steady progression.', specialties: ['Powerlifting', 'Athletic performance', 'Injury prevention'] },
-  { name: 'Sara Ahmed', role: 'Functional Training', image: images.trainerSara, experience: '7 years', bio: 'Runs the functional and HIIT sessions and designs programmes that build real-life strength and fitness.', specialties: ['HIIT', 'Mobility', 'Conditioning'] },
-  { name: 'Ali Raza', role: 'Bodybuilding & Hypertrophy', image: images.trainerAli, experience: '11 years', bio: 'Competitive physique coach focused on muscle growth, nutrition guidance and contest prep.', specialties: ['Hypertrophy', 'Nutrition guidance', 'Contest prep'] },
+  { name: 'Kashif', role: 'Owner', image: images.trainerKashif, bio: 'Kashif runs Karachi Club. Ask for him at the front desk or message on WhatsApp about memberships and training.' },
+  { name: 'Shani', role: 'Trainer', image: images.trainerShani, bio: 'Shani is on the training floor to help members with technique and their workout plans.' },
 ]
 
 export type Plan = { id: string; name: string; price: number; popular?: boolean; features: string[]; blurb: string }
@@ -79,13 +83,6 @@ export const planComparison: { label: string; values: [string | boolean, string 
   { label: 'Community events', values: [true, true, true] },
 ]
 
-export const testimonials = [
-  { name: 'Ahmed R.', rating: 5, text: 'Amazing gym with great equipment and supportive trainers. The environment is motivating and the results speak for themselves. Highly recommended!' },
-  { name: 'Hamza M.', rating: 5, text: 'The best fitness environment in Karachi. The lighting and vibe make you want to train, and I’ve seen real results since joining.' },
-  { name: 'Faisal A.', rating: 5, text: 'Clean, never too crowded late at night, and the coaches actually check your form. Worth every rupee.' },
-  { name: 'Usman K.', rating: 5, text: 'Started with zero experience. Six months later I’m deadlifting my bodyweight. The trainers made it feel easy to begin.' },
-  { name: 'Bilal S.', rating: 5, text: 'Open till 1 AM, so it fits perfectly around work, and the turf functional lane is the best I’ve trained in.' },
-]
 
 export type GalleryItem = { src: string; alt: string; category: 'Facilities' | 'Training' | 'Equipment'; wide?: boolean }
 export const gallery: GalleryItem[] = [
@@ -101,48 +98,17 @@ export const gallery: GalleryItem[] = [
   { src: images.gallery[3], alt: 'Reception and entrance', category: 'Facilities' },
 ]
 
-/** Weekly class timetable shown on the Facilities page. */
-export const schedule: Record<string, { time: string; name: string; coach: string; zone: string }[]> = {
-  Mon: [
-    { time: '7:00 AM', name: 'Morning Metcon', coach: 'Sara Ahmed', zone: 'Functional Area' },
-    { time: '8:00 PM', name: 'Powerlifting Club', coach: 'Omar Khalid', zone: 'Strength Area' },
-  ],
-  Tue: [
-    { time: '7:00 AM', name: 'Morning HIIT', coach: 'Sara Ahmed', zone: 'Functional Area' },
-    { time: '9:00 PM', name: 'Hypertrophy Lab', coach: 'Ali Raza', zone: 'Strength Area' },
-  ],
-  Wed: [
-    { time: '6:30 PM', name: 'Circuit Burn', coach: 'Sara Ahmed', zone: 'Functional Area' },
-    { time: '8:00 PM', name: 'Strength Foundations', coach: 'Omar Khalid', zone: 'Strength Area' },
-  ],
-  Thu: [
-    { time: '7:00 PM', name: 'Team WOD', coach: 'Sara Ahmed', zone: 'Functional Area' },
-    { time: '9:30 PM', name: 'Posing & Physique', coach: 'Ali Raza', zone: 'Strength Area' },
-  ],
-  Fri: [
-    { time: '7:00 AM', name: 'Mobility Flow', coach: 'Sara Ahmed', zone: 'Recovery Room' },
-    { time: '9:00 PM', name: 'Hypertrophy Lab', coach: 'Ali Raza', zone: 'Strength Area' },
-  ],
-  Sat: [
-    { time: '7:00 AM', name: 'Morning HIIT', coach: 'Sara Ahmed', zone: 'Functional Area' },
-    { time: '6:00 PM', name: 'Strength Foundations', coach: 'Omar Khalid', zone: 'Strength Area' },
-    { time: '9:00 PM', name: 'Boxing Conditioning', coach: 'Omar Khalid', zone: 'Combat Zone' },
-  ],
-  Sun: [
-    { time: '6:00 PM', name: 'Open Gym Social', coach: 'All coaches', zone: 'Whole gym' },
-  ],
-}
 
 export const faqs = [
-  { q: 'Is there a joining fee?', a: 'No. You only pay the monthly price of the plan you choose.' },
-  { q: 'Can I switch plans later?', a: 'Yes. Upgrade or downgrade at reception and the change applies from your next billing month.' },
-  { q: 'Can I try the gym before joining?', a: 'Book a free tour and trial session through the Contact page or WhatsApp and we’ll arrange a time.' },
-  { q: 'What does “off-peak” mean on the Basic plan?', a: 'Basic members can train any time outside the busiest evening hours. Reception can confirm the current off-peak window.' },
+  { q: 'How much is a membership?', a: 'Message us on WhatsApp or visit the front desk for current prices and packages.' },
+  { q: 'What are your timings?', a: 'Monday to Saturday 6:30 AM – 1:00 AM, and Sunday 5:00 PM – 10:00 PM.' },
+  { q: 'Can I visit before joining?', a: 'Yes. Drop by during opening hours or message us on WhatsApp and we’ll show you around.' },
+  { q: 'Where are you?', a: 'Nazimabad, Karachi. Tap “Get directions” on the Contact page to open us in Google Maps.' },
 ]
 
 export const values = [
   { title: 'Discipline', text: 'Progress comes from showing up. We build routines that last beyond January.' },
   { title: 'Community', text: 'Beginners and athletes train side by side and push each other forward.' },
-  { title: 'Expert coaching', text: 'Certified trainers who check your form, track your progress and adjust your plan.' },
+  { title: 'Expert coaching', text: 'Trainers on the floor who check your form and help you stick to your plan.' },
   { title: 'Clean, modern space', text: 'Premium equipment, cleaned throughout the day, with room to train properly.' },
 ]

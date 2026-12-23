@@ -1,94 +1,47 @@
-import { motion, useReducedMotion } from 'framer-motion'
-import { ChevronLeft, Quote } from 'lucide-react'
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { testimonials } from '../../data/site'
+import { motion } from 'framer-motion'
+import { ArrowUpRight, Star } from 'lucide-react'
+import { contact } from '../../data/site'
 import { ease } from '../../lib/motion'
-import ArrowControls from '../ui/ArrowControls'
 import SectionHeading from '../ui/SectionHeading'
-import Stars from '../ui/Stars'
 
-function initials(n: string) {
-  return n.split(' ').map((p) => p[0]).join('').replace('.', '')
-}
-
+/**
+ * Real rating instead of invented testimonials: shows the club's Google score
+ * and sends visitors to read the actual reviews on Google Maps.
+ */
 export default function Testimonials() {
-  const [active, setActive] = useState(0)
-  const [offset, setOffset] = useState(0)
-  const [paused, setPaused] = useState(false)
-  const track = useRef<HTMLDivElement>(null)
-  const reduce = useReducedMotion()
-  const n = testimonials.length
-  const go = (d: number) => setActive((a) => (a + d + n) % n)
-
-  useLayoutEffect(() => {
-    const measure = () => {
-      const el = track.current?.children[active] as HTMLElement | undefined
-      if (el) setOffset(el.offsetLeft)
-    }
-    measure()
-    window.addEventListener('resize', measure)
-    return () => window.removeEventListener('resize', measure)
-  }, [active])
-
-  useEffect(() => {
-    if (paused || reduce) return
-    const t = setInterval(() => go(1), 6000)
-    return () => clearInterval(t)
-  }, [paused, reduce])
-
   return (
-    <section className="relative overflow-hidden bg-ink py-20 lg:py-24">
-      <div className="container-site grid items-center gap-12 lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)]">
-        <div>
-          <SectionHeading eyebrow="Members testimonials" lines={['Real stories', 'real results']}>
-            Join a growing community of people who have transformed their lives at Karachi Club GYM.
-          </SectionHeading>
-          <div className="mt-8"><ArrowControls onPrev={() => go(-1)} onNext={() => go(1)} /></div>
-        </div>
+    <section className="relative overflow-hidden bg-ink py-20 lg:py-28">
+      <div className="pointer-events-none absolute right-[-10%] top-1/2 h-[460px] w-[620px] -translate-y-1/2 rounded-full bg-brand/10 blur-[140px]" />
+      <div className="container-site relative grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)]">
+        <SectionHeading eyebrow="What members say" lines={['Rated by', 'real members']}>
+          Don’t take our word for it. See what Karachi Club members say about the gym, the trainers and the atmosphere on Google.
+        </SectionHeading>
 
-        <div className="relative" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
-          <button onClick={() => go(-1)} aria-label="Previous testimonial" className="absolute -left-2 top-1/2 z-10 hidden -translate-y-1/2 text-white/50 transition hover:text-brand xl:-left-9 xl:block"><ChevronLeft className="h-7 w-7" /></button>
-          <div className="overflow-hidden [mask-image:linear-gradient(to_right,black_75%,transparent)]">
-            <motion.div
-              ref={track}
-              className="flex cursor-grab gap-5 active:cursor-grabbing"
-              animate={{ x: -offset }}
-              transition={{ duration: 0.8, ease }}
-              drag="x"
-              dragConstraints={{ left: -offset, right: -offset }}
-              dragElastic={0.25}
-              onDragEnd={(_, i) => { if (i.offset.x < -60) go(1); else if (i.offset.x > 60) go(-1) }}
-            >
-              {testimonials.map((t, i) => (
-                <motion.figure
-                  key={t.name}
-                  animate={{ opacity: i === active ? 1 : 0.35, scale: i === active ? 1 : 0.94 }}
-                  transition={{ duration: 0.6, ease }}
-                  className="relative w-[88%] shrink-0 select-none rounded-xl border border-white/10 bg-ink-800 p-6 sm:w-[64%] sm:p-8"
-                  aria-hidden={i !== active}
-                >
-                  <Quote className="absolute left-5 top-5 h-7 w-7 fill-white/10 text-white/10" />
-                  <figcaption className="flex items-center gap-4 pl-8">
-                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand to-[#7a0d18] text-sm font-extrabold ring-2 ring-white/10">{initials(t.name)}</span>
-                    <span>
-                      <span className="block text-sm font-bold">{t.name}</span>
-                      <Stars n={t.rating} />
-                    </span>
-                  </figcaption>
-                  <blockquote className="mt-5 text-[14px] leading-relaxed text-white/80">“{t.text}”</blockquote>
-                  <Quote className="absolute bottom-5 right-5 h-7 w-7 rotate-180 fill-white/10 text-white/10" />
-                </motion.figure>
+        <motion.a
+          href={contact.mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.9, ease }}
+          className="marble group relative block overflow-hidden rounded-2xl border border-white/10 p-8 transition-all duration-500 hover:border-brand/60 hover:shadow-[0_0_40px_-8px_rgba(47,107,255,.7)] sm:p-10"
+        >
+          <span className="led-v absolute bottom-8 left-0 top-8 opacity-70" />
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-white/60">Google rating</p>
+          <div className="mt-4 flex items-end gap-4">
+            <span className="display neon text-[5.5rem] leading-none">{contact.googleRating.toFixed(1)}</span>
+            <span className="mb-3 flex gap-1" aria-label={`${contact.googleRating} out of 5 stars`}>
+              {[0, 1, 2, 3, 4].map((i) => (
+                <Star key={i} className="h-6 w-6 fill-led text-led [filter:drop-shadow(0_0_6px_rgba(255,201,74,.7))]" />
               ))}
-            </motion.div>
+            </span>
           </div>
-          <div className="mt-7 flex justify-center gap-2 sm:justify-start sm:pl-[30%]" role="tablist" aria-label="Choose testimonial">
-            {testimonials.map((t, i) => (
-              <button key={t.name} role="tab" aria-selected={i === active} aria-label={`Testimonial ${i + 1}`} onClick={() => setActive(i)} className="grid h-6 place-items-center px-0.5">
-                <span className={`block h-1.5 rounded-full transition-all duration-500 ${i === active ? 'w-6 bg-brand' : 'w-1.5 bg-white/30 hover:bg-white/60'}`} />
-              </button>
-            ))}
-          </div>
-        </div>
+          <p className="mt-3 text-sm text-white/70">Karachi Club GYM · Nazimabad, Karachi</p>
+          <span className="btn btn-primary mt-8 w-full sm:w-auto">
+            Read our Google reviews <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </span>
+        </motion.a>
       </div>
     </section>
   )

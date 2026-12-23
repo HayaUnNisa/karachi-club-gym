@@ -4,19 +4,17 @@
  * and change the matching import below. Nothing else needs to change.
  */
 import heroAthlete from '../assets/images/hero-athlete.webp'
-import trainerOmar from '../assets/images/trainer-omar.webp'
-import trainerSara from '../assets/images/trainer-sara.webp'
-import trainerAli from '../assets/images/trainer-ali.webp'
 import ctaPullup from '../assets/images/cta-pullup.webp'
 
 // ---- Placeholders (replace with real photos) ----
+// Trainer photo placeholders: replace with real photos of Kashif and Shani (same names, .webp or .jpg)
+import trainerKashif from '../assets/placeholders/trainer-kashif.svg'
+import trainerShani from '../assets/placeholders/trainer-shani.svg'
 import aboutInterior from '../assets/real/gym-floor.webp'
 import facilityStrength from '../assets/real/plate-rack.webp'
 import facilityCardio from '../assets/placeholders/facility-cardio.webp'
 import facilityFunctional from '../assets/real/functional-corridor.webp'
 import facilityLocker from '../assets/placeholders/facility-locker.webp'
-import facilityBoxing from '../assets/placeholders/facility-boxing.webp'
-import facilityRecovery from '../assets/placeholders/facility-recovery.webp'
 import statsBack from '../assets/placeholders/stats-back.webp'
 // ---- Real photos of Karachi Club (screenshots for now; swap for the originals when sent) ----
 import realFloor from '../assets/real/gym-floor.webp'
@@ -35,17 +33,14 @@ export const images = {
   heroAthlete,
   video,
   ctaFooter,
-  trainerOmar,
-  trainerSara,
-  trainerAli,
+  trainerKashif,
+  trainerShani,
   ctaPullup,
   aboutInterior,
   facilityStrength,
   facilityCardio,
   facilityFunctional,
   facilityLocker,
-  facilityBoxing,
-  facilityRecovery,
   statsBack,
   realFloor,
   realCorridor,

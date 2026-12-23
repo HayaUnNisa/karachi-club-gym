@@ -7,10 +7,15 @@ const icons = {
   tiktok: <path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6Z" />,
 } as const
 
+const active = (Object.keys(icons) as (keyof typeof icons)[]).filter((k) => contact.socials[k])
+/** True once at least one real social link is filled in site.ts. */
+export const hasSocials = active.length > 0
+
 export default function SocialIcons({ className = '' }: { className?: string }) {
+  if (!hasSocials) return null
   return (
     <ul className={`flex items-center gap-2 ${className}`}>
-      {(Object.keys(icons) as (keyof typeof icons)[]).map((k) => (
+      {active.map((k) => (
         <li key={k}>
           <a
             href={contact.socials[k]}
